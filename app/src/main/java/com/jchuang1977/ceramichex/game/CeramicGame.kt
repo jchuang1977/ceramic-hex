@@ -3,6 +3,10 @@ package com.jchuang1977.ceramichex.game
 internal const val SIDE_COUNT = 6
 internal const val CAPACITY = 5
 internal const val STEP_NANOS = 20_000_000L
+internal const val SPRINT_TICKS = 3_000
+internal const val OVERFLOW_PENALTY_TICKS = 250
+
+internal enum class GameMode { CLASSIC, SPRINT }
 
 internal enum class Glaze { JADE, CORAL, INDIGO, OCHRE, PLUM }
 
@@ -27,8 +31,12 @@ internal data class GameState(
     val spawned: Int = 0,
     val randomState: Int,
     val overflowSide: Int? = null,
+    val mode: GameMode = GameMode.CLASSIC,
+    val ticksRemaining: Int = SPRINT_TICKS,
+    val overflows: Int = 0,
 ) {
     val level: Int get() = 1 + tilesCleared / 12
+    val finished: Boolean get() = if (mode == GameMode.SPRINT) ticksRemaining == 0 else overflowSide != null
     fun sideFor(lane: Int): Int = Math.floorMod(lane - turns, SIDE_COUNT)
 }
 
@@ -36,15 +44,20 @@ internal data class StepResult(
     val state: GameState,
     val landed: Boolean = false,
     val clearWaves: Int = 0,
+    val overflowed: Boolean = false,
 )
 
 internal object CeramicGame {
     fun step(state: GameState): StepResult {
-        if (state.overflowSide != null) return StepResult(state)
+        if (state.finished) return StepResult(state)
 
         val moving = state.incoming.map { it.copy(ticksLeft = it.ticksLeft - 1) }
         val (arrivals, remaining) = moving.partition { it.ticksLeft == 0 }
-        var next = state.copy(incoming = remaining, spawnIn = state.spawnIn - 1)
+        var next = state.copy(
+            incoming = remaining,
+            spawnIn = state.spawnIn - 1,
+            ticksRemaining = if (state.mode == GameMode.SPRINT) state.ticksRemaining - 1 else state.ticksRemaining,
+        )
         var waves = 0
 
         if (arrivals.isNotEmpty()) {
@@ -73,8 +86,20 @@ internal object CeramicGame {
             )
         }
 
-        if (next.overflowSide == null && next.spawnIn <= 0) next = spawn(next)
-        return StepResult(next, arrivals.isNotEmpty(), waves)
+        val overflowed = next.overflowSide != null
+        if (overflowed && next.mode == GameMode.SPRINT) {
+            next = next.copy(
+                stacks = List(SIDE_COUNT) { emptyList() },
+                incoming = emptyList(),
+                spawned = next.tilesPlaced,
+                spawnIn = 1,
+                overflowSide = null,
+                overflows = next.overflows + 1,
+                ticksRemaining = (next.ticksRemaining - OVERFLOW_PENALTY_TICKS).coerceAtLeast(0),
+            )
+        }
+        if (!next.finished && next.spawnIn <= 0) next = spawn(next)
+        return StepResult(next, arrivals.isNotEmpty(), waves, overflowed)
     }
 
     fun previewMatches(state: GameState): Set<TilePosition> {

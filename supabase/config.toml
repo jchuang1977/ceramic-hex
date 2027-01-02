@@ -1,0 +1,6 @@
+project_id = "ceramic-hex"
+
+[functions.leaderboard]
+# The handler validates each user JWT with Auth before any database operation.
+# Required for asymmetric Auth JWTs; publishable keys are not user credentials.
+verify_jwt = false

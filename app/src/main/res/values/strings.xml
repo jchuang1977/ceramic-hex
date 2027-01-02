@@ -1,6 +1,21 @@
 <resources>
-    <string name="app_name">陶磚工作室</string>
+    <string name="app_name">六角消消樂</string>
+    <string name="english_name" translatable="false">Hexa Swril</string>
     <string name="classic">經典模式</string>
+    <string name="sprint">60 秒極速</string>
+    <string name="mode_selected">已選擇</string>
+    <string name="mode_select">點此選擇</string>
+    <string name="mode_locked">要切換模式，請先繼續這局，在暫停選單放棄本局。</string>
+    <string name="sprint_rules">60 秒搶分，溢出清盤並扣 5 秒，分數繼續累積。</string>
+    <string name="classic_rules">無盡衝分，堆疊溢出時結算，挑戰個人最高分。</string>
+    <string name="sprint_penalty">溢出清盤 −5 秒</string>
+    <string name="seconds_left">剩餘秒數</string>
+    <string name="time_up">時間到！</string>
+    <string name="sprint_result">60 秒挑戰完成，再挑戰一次突破紀錄！</string>
+    <string name="sprint_overflows">本局清盤 %1$d 次</string>
+    <string name="feedback_settings">聲音與震動</string>
+    <string name="music">背景配樂</string>
+    <string name="sound">遊戲音效</string>
     <string name="start">開始遊戲</string>
     <string name="resume_game">繼續這局</string>
     <string name="retry">再玩一局</string>
@@ -14,25 +29,27 @@
     <string name="keep_run">保留本局</string>
     <string name="rules">玩法</string>
     <string name="rules_visual">玩法圖解</string>
-    <string name="rules_controls">按左轉、右轉，每次轉一格，接住來塊。</string>
+    <string name="rules_controls">點棋盤左半邊向左轉，右半邊向右轉。向左或向右水平滑動也能轉動，每次一格。也可使用下方旋轉鍵。</string>
     <string name="rule_same">同一邊，三片同色</string>
-    <string name="rule_same_body">三片相連的青綠陶磚，一起消除。</string>
+    <string name="rule_same_body">三片相連的青綠陶磚一起消除。第一波每片 10 分，3 × 10 = 30 分。</string>
     <string name="rule_cross">跨邊也能消除</string>
-    <string name="rule_cross_body">相鄰兩邊的同一層可以相連，這三片青綠也算一組。</string>
+    <string name="rule_cross_body">相鄰兩邊的同層可以相連。這三片青綠算同一組，3 × 10 = 30 分，與同側消除同分。</string>
+    <string name="rule_group">四片以上，一起消除</string>
+    <string name="rule_group_body">同一波連成四片就一起消除，4 × 10 = 40 分。五片是 50 分，片數越多分數越高。</string>
+    <string name="rule_scoring">每片基本 10 分。本次落塊的第 1 波乘 1、第 2 波乘 2、第 3 波乘 3。下一次落塊重新從第 1 波計算。</string>
     <string name="rule_separate">隔開就不算一組</string>
-    <string name="rule_separate_body">這三片青綠被其他顏色隔開，不能一起消除。</string>
+    <string name="rule_separate_body">這三片青綠被其他顏色隔開，不能一起消除。沒有消除，這次得 0 分。</string>
     <string name="rule_chain">補位後，再消一次</string>
-    <string name="rule_chain_body">青綠消除後，珊瑚紅往內補位，連成三片，再消除一次。</string>
+    <string name="rule_chain_body">第一波青綠三片得 3 × 10 × 1 = 30 分。紅色補位後再消三片，第二波得 3 × 10 × 2 = 60 分。兩波合計 90 分。</string>
     <string name="rule_before">落塊前・亮邊會一起消除</string>
     <string name="rule_after">消除後・本次得 %1$d 分</string>
     <string name="rule_no_clear">落塊後・這次沒有消除</string>
     <string name="rule_show">看落塊結果</string>
     <string name="rule_reset">再看一次</string>
-    <string name="rule_wave">第 %1$d 波・補位後再檢查</string>
+    <string name="rule_wave">第 %1$d 波已得 %2$d 分・補位後再檢查</string>
     <string name="rule_step">看下一波</string>
     <string name="rule_limit">每邊最多五片。先消除、再判定溢出。</string>
-    <string name="rules_body">點左右鍵，每次轉動六角盤一格。接住來塊，讓三片以上同色陶磚相連。相鄰兩邊的同層也能相連。消除後陶磚會向內補位，接著消除可加分。堆疊超過警戒線，這局就結束。</string>
-    <string name="intro">轉動六角盤，接住滑入的釉色陶磚。</string>
+    <string name="rules_body">點棋盤左半邊向左轉，右半邊向右轉，也可以水平滑動或按下方旋轉鍵，每次轉動一格。接住來塊，讓三片以上同色陶磚相連。相鄰兩邊的同層也能相連。消除後陶磚會向內補位，接著消除可加分。堆疊超過警戒線，這局就結束。</string>
     <string name="close">關閉</string>
     <string name="score">分數</string>
     <string name="best">最高分</string>
@@ -47,5 +64,45 @@
     <string name="placed">已接 %1$d 片</string>
     <string name="board_state">棋盤，從正上方順時針各邊已堆 %1$s 片</string>
     <string name="board_empty">空棋盤</string>
-    <string name="boards_help">同色三片消除，相鄰兩邊也能連接。</string>
+    <string name="boards_help">點棋盤左右半邊，或水平滑動轉一格。</string>
+    <string name="ranking_title">世界排行榜</string>
+    <string name="ranking_consent">排行榜會公開你的玩家名稱、分數及名次。首版使用訪客身分，清除 App 資料或換機後無法找回原身分。完成連線後開始的新局才會提交，既有本機最高分不會上傳。</string>
+    <string name="ranking_accept">同意並建立訪客</string>
+    <string name="ranking_visitor_notice">訪客身分僅保存在本機，清除資料或換機後無法恢復。</string>
+    <string name="ranking_basic_notice">本榜採基本防護，尚未進行整局重播驗證。</string>
+    <string name="ranking_all_time">總榜</string>
+    <string name="ranking_weekly">本週榜</string>
+    <string name="ranking_week_notice">每週 UTC 週一 00:00 重置，台灣時間週一 08:00。補交依收到時間歸週。</string>
+    <string name="ranking_refresh">重新整理／重試同步</string>
+    <string name="ranking_player_name">玩家名稱</string>
+    <string name="ranking_name_hint">2–12 個可見字元，可同名，每 24 小時可改一次。</string>
+    <string name="ranking_player_id">玩家識別碼：%1$s</string>
+    <string name="ranking_save_name">儲存名稱</string>
+    <string name="ranking_unranked">你尚未上榜，完成新的一局來挑戰！</string>
+    <string name="ranking_my_rank">你的名次：%1$d　分數：%2$d</string>
+    <string name="ranking_cached">快取資料，尚待更新：%1$s</string>
+    <string name="ranking_updated">更新時間：%1$s</string>
+    <string name="ranking_empty">目前沒有成績，成為第一位上榜的玩家！</string>
+    <string name="ranking_retention">顯示前 50 名與自己的名次。提交紀錄保留 30 天，週榜保留 12 週；總榜保留至刪除或管理處理。異常成績可向 GitHub 專案 Issues 反映。</string>
+    <string name="ranking_delete">刪除我的排行榜資料</string>
+    <string name="ranking_delete_notice">會刪除這款遊戲的雲端名稱、成績及本機待交紀錄，無法恢復。本機遊戲最高分會保留。其他遊戲資料不受影響。</string>
+    <string name="ranking_cancel">取消</string>
+    <string name="ranking_pending">本局已保存，等待同步。</string>
+    <string name="ranking_pending_count">待同步成績：%1$d 筆</string>
+    <string name="ranking_synced">成績已同步。重新整理可查看最新排名。</string>
+    <string name="ranking_local_only">本局僅保留本機紀錄。請先從首頁完成排行榜連線，再開始新局。</string>
+    <string name="ranking_backend_unavailable">排行榜後端尚未部署或暫時無法使用。本機遊戲可繼續，稍後再試。</string>
+    <string name="ranking_auth_disabled">Supabase 尚未開啟匿名登入，請由管理者完成設定。</string>
+    <string name="ranking_captcha_required">排行榜需要完成防濫用驗證，目前挑戰頁尚未設定，請由管理者完成接入。</string>
+    <string name="ranking_invalid_name">名稱需為 2–12 個可見字元，不能包含換行或控制字元。</string>
+    <string name="ranking_name_cooldown">每 24 小時只能改名一次，請稍後再試。</string>
+    <string name="ranking_rate_limited">操作太頻繁，請至少等候一分鐘再試。</string>
+    <string name="ranking_identity_error">訪客身分暫時無法驗證。請重試；系統不會自動換成新身分。</string>
+    <string name="ranking_score_rejected">有一筆成績未通過基本檢查，未列入排行榜，本機紀錄仍保留。</string>
+    <string name="ranking_expired">有一筆成績已超過 7 天或手機時間偏差過大，無法補交。</string>
+    <string name="ranking_unsupported">目前遊戲或規則版本不受排行榜支援，請確認後端設定與 App 版本。</string>
+    <string name="ranking_storage_error">待交紀錄已滿或儲存失敗，請先重試同步。</string>
+    <string name="ranking_deleted">你的遊戲排行榜資料已刪除。</string>
+    <string name="ranking_network_error">暫時無法更新排行榜，請檢查網路後重試。</string>
+    <string name="ranking_verify">完成防濫用驗證</string>
 </resources>

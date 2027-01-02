@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>六角消消樂驗證</title>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=ready" defer></script>
+</head><body><h2>請完成驗證</h2><div id="challenge"></div><p id="notice"></p>
+<script>
+// Replace with the public site key for this hosted page's hostname. Never put a secret here.
+const SITE_KEY = 'REPLACE_WITH_PUBLIC_TURNSTILE_SITE_KEY';
+function ready() {
+  turnstile.render('#challenge', {
+    sitekey: SITE_KEY,
+    callback: token => { location.href = 'ceramichex://captcha?token=' + encodeURIComponent(token); },
+    'error-callback': () => { document.querySelector('#notice').textContent = '驗證失敗，請關閉後重試。'; }
+  });
+}
+</script></body></html>

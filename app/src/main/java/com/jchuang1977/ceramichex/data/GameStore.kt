@@ -3,6 +3,8 @@ package com.jchuang1977.ceramichex.data
 import android.content.SharedPreferences
 import com.jchuang1977.ceramichex.game.CAPACITY
 import com.jchuang1977.ceramichex.game.GameState
+import com.jchuang1977.ceramichex.game.GameMode
+import com.jchuang1977.ceramichex.game.SPRINT_TICKS
 import com.jchuang1977.ceramichex.game.Glaze
 import com.jchuang1977.ceramichex.game.IncomingTile
 import com.jchuang1977.ceramichex.game.SIDE_COUNT
@@ -13,13 +15,20 @@ import org.json.JSONObject
 internal class GameStore(private val preferences: SharedPreferences) {
     val bestScore: Int get() = preferences.getInt("best_score", 0)
     val haptics: Boolean get() = preferences.getBoolean("haptics", true)
+    val sprintBestScore: Int get() = preferences.getInt("sprint_best_score", 0)
+    val music: Boolean get() = preferences.getBoolean("music", true)
+    val sound: Boolean get() = preferences.getBoolean("sound", true)
+
+    fun saveMusic(enabled: Boolean) { preferences.edit().putBoolean("music", enabled).apply() }
+    fun saveSound(enabled: Boolean) { preferences.edit().putBoolean("sound", enabled).apply() }
 
     fun saveHaptics(enabled: Boolean) {
         preferences.edit().putBoolean("haptics", enabled).apply()
     }
 
-    fun save(state: GameState?, bestScore: Int) {
+    fun save(state: GameState?, bestScore: Int, sprintBestScore: Int) {
         val editor = preferences.edit().putInt("best_score", bestScore)
+            .putInt("sprint_best_score", sprintBestScore)
         if (state == null) editor.remove("classic_run")
         else editor.putString("classic_run", encode(state).toString())
         editor.apply()
@@ -53,6 +62,9 @@ internal class GameStore(private val preferences: SharedPreferences) {
         put("spawnIn", state.spawnIn)
         put("spawned", state.spawned)
         put("seed", state.randomState)
+        put("mode", state.mode.name)
+        put("ticksRemaining", state.ticksRemaining)
+        put("overflows", state.overflows)
     }
 
     private fun decode(json: JSONObject): GameState? {
@@ -91,8 +103,13 @@ internal class GameStore(private val preferences: SharedPreferences) {
             spawnIn !in 1..112 || spawned - placed != incoming.size
         ) return null
 
+        val mode = GameMode.entries.firstOrNull { it.name == json.optString("mode", "CLASSIC") } ?: return null
+        val remaining = json.optInt("ticksRemaining", SPRINT_TICKS)
+        val overflows = json.optInt("overflows", 0)
+        if (remaining !in 1..SPRINT_TICKS || overflows < 0) return null
         return GameState(stacks, incoming, json.getInt("turns"), score, placed, cleared,
-            bestChain, spawnIn, spawned, json.getInt("seed"))
+            bestChain, spawnIn, spawned, json.getInt("seed"),
+            mode = mode, ticksRemaining = remaining, overflows = overflows)
     }
 
     private fun readGlaze(name: String): Glaze? = Glaze.entries.firstOrNull { it.name == name }

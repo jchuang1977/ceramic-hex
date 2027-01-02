@@ -91,6 +91,58 @@ class CeramicGameTest {
         assertEquals(play(checkpoint, 390), play(checkpoint.copy(), 390))
     }
 
+    @Test
+    fun sprintCountsDownAndStopsExactlyAtZero() {
+        val state = GameState(randomState = 7, mode = GameMode.SPRINT, ticksRemaining = 2)
+        val first = CeramicGame.step(state).state
+        assertEquals(1, first.ticksRemaining)
+        val last = CeramicGame.step(first).state
+        assertEquals(0, last.ticksRemaining)
+        assertEquals(true, last.finished)
+        assertEquals(last, CeramicGame.step(last).state)
+    }
+
+    @Test
+    fun sprintOverflowClearsTheBoardDeductsFiveSecondsAndKeepsProgress() {
+        val full = listOf(JADE, CORAL, INDIGO, OCHRE, JADE)
+        val state = scenario(mapOf(0 to full), arrival(0, CORAL)).copy(
+            mode = GameMode.SPRINT, ticksRemaining = 1000, score = 120, spawned = 1,
+        )
+        val result = CeramicGame.step(state)
+        assertEquals(true, result.overflowed)
+        assertEquals(false, result.state.finished)
+        assertEquals(749, result.state.ticksRemaining)
+        assertEquals(120, result.state.score)
+        assertEquals(1, result.state.overflows)
+        assertEquals(true, result.state.stacks.all { it.isEmpty() })
+        assertNull(result.state.overflowSide)
+        assertEquals(result.state.incoming.size, result.state.spawned - result.state.tilesPlaced)
+    }
+
+    @Test
+    fun sprintPenaltyCannotMakeTheClockNegative() {
+        val full = listOf(JADE, CORAL, INDIGO, OCHRE, JADE)
+        val state = scenario(mapOf(0 to full), arrival(0, CORAL)).copy(
+            mode = GameMode.SPRINT, ticksRemaining = 200,
+        )
+        val result = CeramicGame.step(state)
+        assertEquals(0, result.state.ticksRemaining)
+        assertEquals(true, result.state.finished)
+        assertEquals(emptyList<IncomingTile>(), result.state.incoming)
+    }
+
+    @Test
+    fun sprintFinishesTheLastTriggeredChainBeforeTheResult() {
+        val state = scenario(
+            mapOf(0 to listOf(JADE, JADE, CORAL, CORAL), 1 to listOf(CORAL)),
+            arrival(5, JADE),
+        ).copy(mode = GameMode.SPRINT, ticksRemaining = 1)
+        val result = CeramicGame.step(state)
+        assertEquals(true, result.state.finished)
+        assertEquals(90, result.state.score)
+        assertEquals(2, result.clearWaves)
+    }
+
     private fun scenario(stacks: Map<Int, List<Glaze>>, vararg arrivals: IncomingTile) = GameState(
         stacks = List(SIDE_COUNT) { stacks[it].orEmpty() },
         incoming = arrivals.toList(),

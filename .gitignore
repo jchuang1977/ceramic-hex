@@ -6,3 +6,8 @@ local.properties
 build/
 .android-local/
 signing/
+node_modules/
+.env
+.env.*
+!.env.example
+supabase/.temp/

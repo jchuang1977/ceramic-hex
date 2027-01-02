@@ -25,4 +25,14 @@ class MainActivity : ComponentActivity() {
         model.pause()
         super.onPause()
     }
+
+    override fun onStart() {
+        super.onStart()
+        model.leaderboard.foreground(true)
+    }
+
+    override fun onStop() {
+        model.leaderboard.foreground(false)
+        super.onStop()
+    }
 }

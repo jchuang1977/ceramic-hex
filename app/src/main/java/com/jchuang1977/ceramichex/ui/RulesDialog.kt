@@ -58,6 +58,10 @@ private val examples = listOf(
         exampleState(mapOf(0 to listOf(Glaze.JADE, Glaze.JADE)), 1),
     ),
     RuleExample(
+        R.string.rule_group, R.string.rule_group_body,
+        exampleState(mapOf(0 to listOf(Glaze.JADE, Glaze.JADE), 2 to listOf(Glaze.JADE)), 1),
+    ),
+    RuleExample(
         R.string.rule_separate, R.string.rule_separate_body,
         exampleState(mapOf(0 to listOf(Glaze.JADE, Glaze.CORAL, Glaze.JADE, Glaze.INDIGO)), 0),
     ),
@@ -93,6 +97,10 @@ internal fun RulesDialog(onClose: () -> Unit) {
                     modifier = Modifier.weight(1f),
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                 ) {
+                    item {
+                        Text(stringResource(R.string.rule_scoring), color = Teal,
+                            style = MaterialTheme.typography.bodyMedium)
+                    }
                     items(examples, key = { it.title }) { example -> RuleCard(example) }
                     item {
                         Text(stringResource(R.string.rule_limit), color = Terracotta,
@@ -129,7 +137,7 @@ private fun RuleCard(example: RuleExample) {
             )
             val status = when {
                 stage == 0 -> stringResource(R.string.rule_before)
-                stage < lastStage -> stringResource(R.string.rule_wave, 1)
+                stage < lastStage -> stringResource(R.string.rule_wave, 1, board.score)
                 example.after.score == 0 -> stringResource(R.string.rule_no_clear)
                 else -> stringResource(R.string.rule_after, example.after.score)
             }
